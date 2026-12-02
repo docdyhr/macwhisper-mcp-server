@@ -6,6 +6,28 @@ Format: `### YYYY-MM-DD — title`.
 
 ---
 
+### 2026-12-02 — fastmcp 4.2.6 (Dependabot PR #52) stdio handshake, combined with #51 and #53 (no transcription)
+
+**Exercised:** The invariant #5 and #7 gate for the `fastmcp` pin `4.2.3` → `4.2.6`. The tree was `origin/main` @ a829df1 with three PR heads merged in: #51 (`github/codeql-action` 4.39.5), #52 (fastmcp 4.2.6, head 548a75b) and #53 (ruff 0.17.6 plus its pre-commit `rev:` companion, tree 61cc826). That gives the tree the three merges produce, tree `6f11042`. `initialize` + `tools/list` ran over real stdio with an MCP SDK v2 `ClientSession`, against both entry points (`macwhisper-mcp` console script and `python -m macwhisper_mcp.server`). Handshake only: no `tools/call`, no audio, no `mw` invocation. Each server got an empty private `FASTMCP_HOME`, and its env carried only `PATH`, `HOME`, `FASTMCP_HOME` and `MACWHISPER_ALLOWED_PATHS=~/Desktop`.
+
+**Environment:** Python 3.13.13. A fresh throwaway venv built with `uv pip install -r requirements.txt -r requirements-dev.txt -e .` from the combined tree, not the repo `.venv/`. It held `fastmcp 4.2.6`, `fastmcp-slim 4.2.6`, `mcp 2.3.0` and `ruff 0.17.6`; `uv pip check` was clean. Default `MACWHISPER_LOG_PATH` under `~/Library/Logs/`.
+
+**Result:** ✅
+
+| Check | 4.2.6 (combined tree) |
+|---|---|
+| `pytest -q` | 101 passed |
+| `ruff check .` / `ruff format --check .` | clean / 23 files already formatted |
+| Console script: `protocolVersion` / `serverInfo` / tools | `2025-11-25` / `macwhisper 4.2.6` / 7 |
+| `python -m`: same | `2025-11-25` / `macwhisper 4.2.6` / 7 |
+| Update notice on stderr / files written under `FASTMCP_HOME` | none / none |
+
+Both runs listed the same 7 tools: `cancel_transcription`, `get_watch_results`, `list_allowed_paths`, `list_models`, `start_watch`, `stop_watch`, `transcribe_audio`.
+
+**What it proves:** 4.2.6 keeps the MCP surface and the no-network startup (`test_server_startup_opens_no_network_connection` is in the suite above). 4.2.5 serves `subscriptions/listen` by default, but only on `2026-07-28` connections, and both handshakes negotiated `2025-11-25`. 4.2.6 removes Authlib from fastmcp's dependencies; this server never imported it. The rest of 4.2.4 to 4.2.6 changes OAuth, OpenAPI, proxy, client and events code that a stdio-only server without auth does not reach.
+
+**Not covered:** No `tools/call` and no live transcription. A client that negotiates `2026-07-28` would get listen streams; no such client was tried.
+
 ### 2026-11-24 — fastmcp 4.1.8 (main) and 4.2.3 (Dependabot PR #47) stdio handshake (no transcription)
 
 **Exercised:** The invariant #5 and #7 gate for two pins. One was `4.1.8`, already on `main` @ fb7e0d4 since Dependabot #45 merged without a live run. The other was `4.2.3`, a minor bump on PR #47's head (c95ff4c). For each, `initialize` + `tools/list` ran over real stdio with an MCP SDK v2 `ClientSession`, against both entry points (`macwhisper-mcp` console script and `python -m macwhisper_mcp.server`). Handshake only: no `tools/call`, no audio, no `mw` invocation. Each server got an empty private `FASTMCP_HOME`, and its env carried only `PATH`, `HOME`, `FASTMCP_HOME` and `MACWHISPER_ALLOWED_PATHS=~/Desktop`. No control run with the update check enabled this time: the 2026-11-10 entry established that the probe sees one, and `test_server_startup_opens_no_network_connection` (sockets refused, real `main()`) is in the suite below.
