@@ -9,6 +9,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### CI
+
+- **Dependabot auto-merge.** New `.github/workflows/dependabot-auto-merge.yml`, a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml@v1` on `pull_request`. Patch updates and minor updates of development dependencies get auto-merge once the required checks on `main` pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It never approves, and it enables nothing while `main` has no required status check.
+
 ### Changed
 
 - Pinned `fastmcp` bumped `4.2.3` → `4.2.6` (Dependabot #52, patch releases within FastMCP 4.2). 4.2.4 to 4.2.6 change OAuth, OpenAPI, proxy, events and `subscriptions/listen` code; this stdio server uses no auth, and its handshake negotiates protocol `2025-11-25`, where listen streams stay off. 4.2.6 drops Authlib, which this server never imported. Validated with 101 tests and a live stdio handshake for both entry points (`docs/live-tests.md`, 2026-12-02).
