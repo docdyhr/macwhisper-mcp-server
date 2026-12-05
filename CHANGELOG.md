@@ -11,7 +11,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### CI
 
-- **Dependabot auto-merge.** New `.github/workflows/dependabot-auto-merge.yml`, a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml@v1` on `pull_request`. Patch updates and minor updates of development dependencies get auto-merge once the required checks on `main` pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It never approves, and it enables nothing while `main` has no required status check.
+- **Dependabot auto-merge.** New `.github/workflows/dependabot-auto-merge.yml`, a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml` at `v1.1.0` (pinned by commit SHA) on `pull_request`. Patch updates and minor updates of development dependencies get auto-merge once the required checks on `main` pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It never approves, and it enables nothing while `main` has no required status check.
 
 ### Changed
 
