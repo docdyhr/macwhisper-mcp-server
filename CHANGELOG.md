@@ -16,7 +16,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - Pinned `fastmcp` bumped `4.2.3` → `4.2.6` (Dependabot #52, patch releases within FastMCP 4.2). 4.2.4 to 4.2.6 change OAuth, OpenAPI, proxy, events and `subscriptions/listen` code; this stdio server uses no auth, and its handshake negotiates protocol `2025-11-25`, where listen streams stay off. 4.2.6 drops Authlib, which this server never imported. Validated with 101 tests and a live stdio handshake for both entry points (`docs/live-tests.md`, 2026-12-02).
-- Dev tooling: `ruff` `0.17.5` → `0.17.6` in all three pin sites (Dependabot #53, with the pre-commit hook `rev:` moved in the same PR). `github/codeql-action` `4.39.4` → `4.39.5` (Dependabot #51).
+- Pinned `fastmcp` bumped `4.2.6` → `4.2.8` (Dependabot #58, patch releases within FastMCP 4.2). 4.2.7 adds event sources and webhooks and changes resource-URI resolution, OAuthProxy and OpenAPI code; 4.2.8 fixes CLI discovery, sampling, events, auth and proxy code, and stops authenticated proxies forwarding the client's token. This server registers only tools on a stdio `FastMCP` with no auth, resources, prompts, sampling or proxy, so none of those paths run here. Validated with 101 tests and a live stdio handshake for both entry points (`docs/live-tests.md`, 2026-12-15).
+- Dev tooling: `ruff` `0.17.5` → `0.17.6` → `0.17.7` in all three pin sites (Dependabot #53 and #57, each with the pre-commit hook `rev:` moved in the same PR). `ruff check` finds nothing on 0.17.7, same as 0.17.6. `github/codeql-action` `4.39.4` → `4.39.5` (Dependabot #51).
 
 ## [1.2.2] — 2026-11-24
 

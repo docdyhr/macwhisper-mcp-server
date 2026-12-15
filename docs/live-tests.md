@@ -6,6 +6,28 @@ Format: `### YYYY-MM-DD — title`.
 
 ---
 
+### 2026-12-15 — fastmcp 4.2.8 (Dependabot PR #58, on main) stdio handshake (no transcription)
+
+**Exercised:** The invariant #5 and #7 gate for the `fastmcp` pin `4.2.6` → `4.2.8`, which Dependabot #58 merged without a live run. The tree was `origin/main` @ 7d7a839 (tree `a5c2fe2`), which also carries ruff 0.17.7 (#57). `initialize` + `tools/list` ran over real stdio with an MCP SDK v2 `ClientSession`, against both entry points (`macwhisper-mcp` console script and `python -m macwhisper_mcp.server`). Handshake only: no `tools/call`, no audio, no `mw` invocation. Each server got an empty private `FASTMCP_HOME`, and its env carried only `PATH`, `HOME`, `FASTMCP_HOME` and `MACWHISPER_ALLOWED_PATHS=~/Desktop`.
+
+**Environment:** Python 3.13.13. A fresh throwaway venv built with `uv pip install -r requirements.txt -r requirements-dev.txt -e .` from that tree, not the repo `.venv/`. It held `fastmcp 4.2.8`, `fastmcp-slim 4.2.8`, `mcp 2.3.0` and `ruff 0.17.7`; `uv pip check` was clean. Default `MACWHISPER_LOG_PATH` under `~/Library/Logs/`.
+
+**Result:** ✅
+
+| Check | 4.2.8 (main @ 7d7a839) |
+|---|---|
+| `pytest -q` | 101 passed |
+| `ruff check .` / `ruff format --check .` | clean / 23 files already formatted |
+| Console script: `protocolVersion` / `serverInfo` / tools | `2025-11-25` / `macwhisper 4.2.8` / 7 |
+| `python -m`: same | `2025-11-25` / `macwhisper 4.2.8` / 7 |
+| Update notice on stderr / files written under `FASTMCP_HOME` | none / none |
+
+Both runs listed the same 7 tools: `cancel_transcription`, `get_watch_results`, `list_allowed_paths`, `list_models`, `start_watch`, `stop_watch`, `transcribe_audio`. Stderr held only the FastMCP banner and the `Starting MCP server 'macwhisper' with transport 'stdio'` log line.
+
+**What it proves:** 4.2.8 keeps the MCP surface and the no-network startup (`test_server_startup_opens_no_network_connection` is in the suite above). 4.2.8 now serves requests without a handshake on stateless stdio; both clients here completed `initialize` first, so that path did not run. The 4.2.7 resource-URI and OAuthProxy changes and the 4.2.8 proxy-token and `enabled=False` metadata changes touch features this server does not use (it registers tools only, with no auth).
+
+**Not covered:** No `tools/call` and no live transcription.
+
 ### 2026-12-02 — fastmcp 4.2.6 (Dependabot PR #52) stdio handshake, combined with #51 and #53 (no transcription)
 
 **Exercised:** The invariant #5 and #7 gate for the `fastmcp` pin `4.2.3` → `4.2.6`. The tree was `origin/main` @ a829df1 with three PR heads merged in: #51 (`github/codeql-action` 4.39.5), #52 (fastmcp 4.2.6, head 548a75b) and #53 (ruff 0.17.6 plus its pre-commit `rev:` companion, tree 61cc826). That gives the tree the three merges produce, tree `6f11042`. `initialize` + `tools/list` ran over real stdio with an MCP SDK v2 `ClientSession`, against both entry points (`macwhisper-mcp` console script and `python -m macwhisper_mcp.server`). Handshake only: no `tools/call`, no audio, no `mw` invocation. Each server got an empty private `FASTMCP_HOME`, and its env carried only `PATH`, `HOME`, `FASTMCP_HOME` and `MACWHISPER_ALLOWED_PATHS=~/Desktop`.
