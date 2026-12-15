@@ -9,6 +9,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.3] — 2026-12-15
+
 ### CI
 
 - **Dependabot auto-merge.** New `.github/workflows/dependabot-auto-merge.yml`, a thin caller of `docdyhr/.github/.github/workflows/dependabot-auto-merge.yml` at `v1.1.0` (pinned by commit SHA) on `pull_request`. Patch updates and minor updates of development dependencies get auto-merge once the required checks on `main` pass; majors get the `needs-human` label; anything else, and any `ruff` update, waits for review. It never approves, and it enables nothing while `main` has no required status check.
@@ -17,7 +19,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Pinned `fastmcp` bumped `4.2.3` → `4.2.6` (Dependabot #52, patch releases within FastMCP 4.2). 4.2.4 to 4.2.6 change OAuth, OpenAPI, proxy, events and `subscriptions/listen` code; this stdio server uses no auth, and its handshake negotiates protocol `2025-11-25`, where listen streams stay off. 4.2.6 drops Authlib, which this server never imported. Validated with 101 tests and a live stdio handshake for both entry points (`docs/live-tests.md`, 2026-12-02).
 - Pinned `fastmcp` bumped `4.2.6` → `4.2.8` (Dependabot #58, patch releases within FastMCP 4.2). 4.2.7 adds event sources and webhooks and changes resource-URI resolution, OAuthProxy and OpenAPI code; 4.2.8 fixes CLI discovery, sampling, events, auth and proxy code, and stops authenticated proxies forwarding the client's token. This server registers only tools on a stdio `FastMCP` with no auth, resources, prompts, sampling or proxy, so none of those paths run here. Validated with 101 tests and a live stdio handshake for both entry points (`docs/live-tests.md`, 2026-12-15).
-- Dev tooling: `ruff` `0.17.5` → `0.17.6` → `0.17.7` in all three pin sites (Dependabot #53 and #57, each with the pre-commit hook `rev:` moved in the same PR). `ruff check` finds nothing on 0.17.7, same as 0.17.6. `github/codeql-action` `4.39.4` → `4.39.5` (Dependabot #51).
+- Dev tooling: `ruff` `0.17.5` → `0.17.6` → `0.17.7` in all three pin sites (Dependabot #53 and #57, each with the pre-commit hook `rev:` moved in the same PR). `ruff check` finds nothing on 0.17.7, same as 0.17.6. `github/codeql-action` `4.39.4` → `4.39.5` → `4.39.6` (Dependabot #51 and #56).
 
 ## [1.2.2] — 2026-11-24
 

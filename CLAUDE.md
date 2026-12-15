@@ -6,9 +6,9 @@ Context for Claude Code working on this repo. Read this first.
 
 A local MCP server that exposes [MacWhisper](https://goodsnooze.gumroad.com/l/macwhisper) transcription to Claude Desktop. Audio → MacWhisper → MCP → Claude. Fully local, fully private. An optional `whisper-cpp` engine is also available (`engine="whisper-cpp"`) that bypasses MacWhisper entirely — see PRD §3/§8. See [PRD.md](./PRD.md) for the full spec and [TODO.md](./TODO.md) for the roadmap.
 
-## Current status (2026-11-24)
+## Current status (2026-12-15)
 
-**v1.2.2 released; `main` at 1.2.3.dev0 — 7 MCP tools, 101 tests green. Repo public. Published on PyPI, MCP Registry, and Homebrew tap (`docdyhr/tap`).**
+**v1.2.3 released; `main` at 1.2.4.dev0 — 7 MCP tools, 101 tests green. Repo public. Published on PyPI, MCP Registry, and Homebrew tap (`docdyhr/tap`).**
 
 Verified working:
 - Python 3.13.13 venv at `.venv/`. Re-sync it after every pin bump (`pip install -r requirements-dev.txt -e .`): it should hold the `fastmcp` version `requirements.txt` pins
