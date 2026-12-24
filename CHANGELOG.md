@@ -9,6 +9,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Dev tooling: `ruff` `0.17.7` → `0.17.8` in all three pin sites. Dependabot #63 left the pre-commit hook `rev:` behind, and the pin-parity test failed it. `ruff check` finds nothing on 0.17.8, same as 0.17.7.
+
 ## [1.2.3] — 2026-12-15
 
 ### CI
